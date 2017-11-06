@@ -3,6 +3,7 @@
 **Attenders:** everyone.
 
 **Summit:**
+
 We got to know each other :)
 We presented the main guide-line and technologies we found in order to implement the solution:
 

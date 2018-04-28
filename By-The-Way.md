@@ -9,4 +9,4 @@ to be filled later.
 
 ## Important Information:
 
-to be filled later.
+[Logging information](https://github.com/TechnionYearlyProject/BTW/wiki/Log4j)

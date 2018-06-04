@@ -12,3 +12,5 @@ Because the system has added features we need to redesign the UI. These are the 
 10. In Live simulation mode, the user can choose to end the simulation and view the result statistics.*
 11. In background simulation mode, the user can choose several different Navigation systems and TrafficLight managers. In the end the result statistics will be compared.*
 12. The user will be able to view a result statistics screen. The screen will display the statistics of the simulation and compare different results.*
+
+Written by Orel

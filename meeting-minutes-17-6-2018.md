@@ -1,2 +1,4 @@
 sharon: wrote tests for the smart traffic light manager. it took a lot of time, aspacially because most of the needed implementations of the interfaces are private inner classes in the CitySimulator. therefore I had to plan and mock a entire map by myself. in the following week I will finish all the tests, add prediction mechanism and test it.
 the commit sha of the test is fac260fa0ab9cfa4763ab419af9aa66fd2811502
+
+Shay: worked espacially on testing. Finished to test the DB Statistics Provider and worked on fixing older DB tests. I tried to increase the code coverage and now the DB is 80% covered. 

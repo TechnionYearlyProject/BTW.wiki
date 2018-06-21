@@ -82,15 +82,26 @@ And then we start a new compensation period.
 A traffic light with no cars will be opened only for the minimum time. This for the rare case when there is a car with a malfunction so it does not appear in our system.
 
 To sum up, the algorithm for every period is:
+
 1)For every crossroad:
+
 1.1) For every road:
+
 1.1.1) For every car on the road:
+
 1.1.1.1) Calculate the car's overload
+
 			1.1.2) sum all the cars overloads
+
 		1.2) sum all the roads overloads
+
 		1.3)for every road:
+
 			1.3.1) roadOpentime <-- periodTime*(roadOverload/crossroadOverload)
+
 			1.3.2)if(the road needs to be compensated)
+
 				1.3.2.1) roadOpenTime <-- roadOpenTime + compensationTime
+
 	
 Then we continue to tick the clock until the next period.

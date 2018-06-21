@@ -2,7 +2,7 @@
 ***
 
 Variables:
-***
+
 
 Overload: the calculated overload on a road
 carsNum: number of cars on the road
@@ -64,4 +64,3 @@ To sum up, the algorithm for every period is:
 				1.3.2.1) roadOpenTime  roadOpenTime + compensationTime
 	
 Then we continue to tick the clock until the next period.
-****

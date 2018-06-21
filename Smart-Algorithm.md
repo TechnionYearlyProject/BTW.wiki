@@ -1,67 +1,67 @@
-תיאור העבודה של מנהל הרמזורים החכם
-המשתנים:
-Overload: העומס המחושב על הכביש ע"פ החישוב הסופי
-carsNum:  מספר המכוניות על הכביש
-carLength: האורך של מכונית (זהו גודל שרירותי וקבוע שיוחלט מראש, על מנת לפשט את החישוב נניח שכל המכוניות מאותו סוג ולכן באותו אורך).
-stoppedCars: מספר המכוניות העומדות על הכביש
-movingCarsList: תור שכל איבר בה הוא מספר מכוניות שנוסעות על הכביש בשיירה. כאשר המכוניות עוצרות (כל המכוניות של אותו איבר עוצרות כיחידה אחת), הן מוצאות מהתור ומספרן מתווסף ל-stoppedCars. בכל איטרציה נכנסת כמות מכוניות חדשה לסוף התור.
-roadLength: אורך הכביש
-passedLength: המרחק שמכונית מסויימת נסעה מתחילת הכביש
-roadAvarageSpeed: המהירות הממוצעת הנוכחית על הכביש (לא כולל המכוניות העומדות, לשם פישוט נוכל להציב כאן גם את המהירות המותרת על הכביש)
-timeUntilStop: הזמן שיקח למכונית לעצור
-כשמכונית נכנסת לכביש היא צריכה לעבור את כל המרחק מתחילת הכביש עד למכונית העומדת האחרונה:
-lengthUntilStop = (roadLength – carsNum*carsLength) – passedLength
-הזמן שיקח למכונית לעצור הוא:
+**Smart Traffic Light Manager Description**
+***
+
+Variables:
+***
+
+Overload: the calculated overload on a road
+carsNum: number of cars on the road
+carLength: the length of a car (this an arbitrary constant predetermined value), to simplify the calculation, all cars will have the same length.
+stoppedCars: number of cars that stopped on the road.
+movingCarsNum: the number of cars that are still moving on the road and did not stop yet.
+roadLength: the length of the road.
+passedLength: the distance that a car drive on the road since it entered the road until now.
+roadAvarageSpeed: the average speed on the road. We can also put here the road's speed limit.
+timeUntilStop: the time that will take the car to stop.
+When a car enters the road, it has to pass all the length from the road start to the last standing car on the road:
+lengthUntilStop = (roadLength – carNum*carsLength) – passedLength
+the time that will take a car to stop is:
 timeUntilStop = lengthUntilStop/roadAvarageSpeed
-passedLength = (currentTime – EnterTime) * roadAvarageSpeed
-iterationCongestion: כל איבר בתור movingCarsList מקבל פקטור עומס, אשר מחושב לכל איבר ע"י:
-iterationCongestion = [1 – (lengthUntilStop/lengthFromStartUntilStop)]*iteration
-חשוב להסביר שמתקיים תמיד 0=<iterationCongestion<1
-prediction: מספר המכוניות שצפויות להכנס לכביש בעתיד הקרוב. העתיד הקרוב מוגדר כמספר ה-ticks האופטימלי שמצד אחד יעזור לנו לשפר את טיב ההחלטה לגבי הרמזורים, ומהצד השני לא יהיה כבד יותר מבחינת החישוב ויאפשר למערכת לרוץ ולהחזיר תוצאה עבור כל tick לאחר זמן סביר. משתנה זה יוכפל בפקטור כלשהו P אשר יוכל להנתן כפרמטר ולהגדיל או להקטין את המשקל של הניבוי. חלק מהמחקר שייעשה בעזרת המערכת הוא למצוא את הערך של P שיביא לתוצאות טובות יותר. במקרה הרגיל אנו נשאף שהמכפלה בין P לבין prediction תמיד תניב תוצאה שבין 0 לבין 1 כדי שתהיה התחשבות גדולה יותר במכוניות שכבר נמצאות על הכביש מאשר על המכוניות שעדיין לא עליו.
-totalCongestion: סכום כל פרמטרי העומס על הכביש
-totalConngestioin = stoppedCars  + (sum {from 1 to n}i {iterationCongestioni}) + P * prediction 
-CarsFitInRoad: הקיבולת של מספר המכוניות בכביש
-CarsFitInRoad = roadLength / carLength
-לבסוף נחשב את פרמטר העומס הכללי על הכביש:
-Overload = totalCongestion / carsFitInRoad
+carOverload: every car gets a congestion factor that calculated by:
+carOverload = [1-(lengthUntilStop/lengthFromStartUntilStop)]
+it always satisfies the condition 0<= carOverload <= 1
+totalOverload:
+totalOverload = stoppedCars + sumOfAllCarOverloads
+carsFitInRoad: the capacity of how many cars can the road contain.
+carsFitInRoad = roadLength/carLength
+and finally we will calculate the overload on the road:
+roadOverload = totalOverload/carsFitInRoad
+a car that stops added to the stoppedCars value and subtracted from the moving carsNumber.
+carsLeft: in every opening of the trafficlight, according to the time it was opened we can know how many cars left the road. Every two second another car is leaving.
 
-דגשים עד עכשיו:
-שיירת מכוניות שמגיעה לעצירה, האיטרציה שלהן נמחקת מרשימת המכוניות שבתנועה ומספרן מתווסף למספר המכוניות שעומדות ברמזור. 
-carsLeft: בכל פתיחה של הרמזור, ע"פ כמות הזמן שהרמזור פתוח נדע כמה מכוניות, מכונית אחת בכל שתי שניות.
-לאחר שהרמזור מתחלף שוב לאדום נבצע את ההשמה:
-stoppedCars  max{0, stoppedCars – carsLeft }
+After the trafficlight closed again we will assign:
+stoppedCars  max{0, stoppedCars-carsLeft}
 
-הסבר במילים על האלגוריתם:
+algorithm explanation in words:
 
-מנקודת מבט של הכביש:
-כל מכונית שעומדת על הרמזור משקלה 1. כל מכונית שנוסעת על הכביש, משקלה הוא האורך שנשאר לה לסוע לחלק לאורך כל הכביש, כך שככל שמכונית מקרבת לעצירה, משקלה על הכביש עולה. נחליט על אורך קבוע של מכונית ונבדוק כמה מכוניות אפשר להכניס בכביש. כביש פקוק, לא משנה באיזה אורך, מאט את מהירות הנסיעה לכולם, ולכן העומס הכללי מתחשב ביחס המכוניות על לאורך כל הכביש. לעומת זאת, כביש שעוד לא הגיע למירב הקיבולת שלויכול להכילעוד תנועה ואפשר להכניס אליו עוד מכוניות שנוסעות. לכל כביש אנו משחררים את כל הרמזורים שלו יחד. בנוסף לכל כביש יש אלמנט של ניבוי מספר הרכבים שיכנסו אליו. ניתן משקל למספר רכבים זה. משקל זה יהיה קטן ביחס לשאר מרכיבי העומס בכביש. נסמן:
-SO – Stopped
-MO – Moving Overload
-P = Prediction 
-RO = w1*SO + w2*MO + w3*P
- 0<w1<w2<w3<1
-מנקודת מבט של הצומת:
-לאחר חישוב העומס על הכביש, צריך להתחשב גם בעומס על הצומת כולו. 
-הצומת יחזיק מנגנוני תעדוף, כך שאם למשל מגיעה הרבה תנועה מכיוון אחד, הוא יעדיף לפתוח לה את הרמזור. לעומת זאת, אם מגיעה תנועה מועטה, מכיוון אחר, נשקול לפתוח דווקא לה, כי בכבישים העמוסים יחכו מכוניות בכל מקרה, אך בכביש עם התנועה המועטה נוכל להוריד את פקטור העומס לאפס.
-מה שחשוב זה כמה משקל אנחנו נותנים לפקטור העומס על הכביש עצמו, וכמה משקל אנחנו נותנים לפקטור העומס של הצומת כולו.
-נסמן:
-RO – Road Overload
-CO – Crossroad Overload
-W – Weight 
-0<W<1
-Overload = W*RO + (1-W)*CO
-הצומת יחזיק מנגנוני תעדוף, כך שאם ךמשך גיעה הרבה תנועה מכיוון אחד, הוא יעדיף לפתוח לה את הרמזור. לעומת זאת, אם מגיעה תנועה מועטה נהכיוון המאונך, אך לא בתדירות גבוהה, הוא יעדיף לפתוח דווקא לה את הרמזור לזמן קצר ואז להמשיך עם התנועה הכבדה מהכביש הראשון. בכל פעם אנו עושים איטרציה על כל הרמזורים בצומת. כל מחזור של פתיחת הרמזורים הוא קבוע, אבל חלוקת הזמנים בתוך המחזור עצמו משתנה כתלות ביחס העומסים בכבישים שנמדד בתחילת אותו מחזור. אפשר למשך מחזור אחד מתוך כמה מחזורים, לדלג על רמזור אחד, אם רואים שיש לו יחס עומס קטן מסף תחתון כלשהו שאותו נקבע מראש (על ידינו או על ידי המלמידה הממוחשבת). לאחר דילוג זה יש לצות את הרמזור ש"קופח" כיוון שיכולה להצטבר שם תנועה גדולה מהרגיל בזמן ההמתנה הארוך שהוא "סבל". נשמור את זמני הפתיחה עד n מחזורים אחורה ונסכום את הזמן האבוד מכל מחזור עד המחזור ה-n. לבסוף ניתן חלק מהזמן האבוד הזה כאשר נגיע למחזור ה-n. כלומר המחזור ה-n יהיה קצת יותר ארוך. אפשר למספר את הכבישים בצומת, למשל מ-1 עד 4, והפיצוי לא יהיה של כל הרמזורים בבת אחת, אלא שאת רמזור 1 נפצה במחזור ה-n+1, את רמזור 2 נפצה במחזור n+2, את רמזור 3 נפצה במחזור n+3 ואת רמזור 4 נפצה במחזור n+4. (במערכת שלנו אנו מתעלמים כרגע מהולכי רגל והרמזורים המיועדים להם). צריך  להגיר מינימום עיכוב על רמזור, כלומר בכל רמזור שבו מחכה רכב, לא יחכה הרכב הראשון ברמזור יותר מזמן מחזור (כאשר העומס על הכביש אינו מתחת לסף התחתון שקבענו לעיל).
-הניבוי: את ניבוי התנועה שנכנסת לצמתים נוכל לבצע בשתי דרכים: דרך אחת היא ע"פ המסלולים הידועים מראש ע"י אלגוריתמי הניווט הקיימים במערכת. דרך שניה היא ע"פ חישוב הסתברותי (פואסוני). כמובן שהמשקל של הניבוי יקבל משקל נמוך יותר בחישוב העומס על הכביש. את סכימת משקלי הרכבים הנוכחיים והרכבים העתידים להכנס לכביש נוכל להעביר באיטרציה נוספת לצמתים במרחק רמוזר אחד מהרמזור הנוכחי. באיטרציה נוספת לצמתים במרחק שני רמזורים, וב-k איטרציות לצמתים במרחק k רמזורים מהרמזור הנוכחי. חלק מהמדידות שייעשו יהיה לבדוק מהו מספר האיטרציות האופטימלי k שבו אנו יכולים להעביר את הניבויים הלאה ולעשות זאת בזמן חישוב סביר. חישוב כל האיטרציות ייעשה תוך זמן מחזור אחד (במורכב מכמה ticks). 
-עבור כל תחילת זמן מחזור:
-1)	השג את כל הצמתים במפה
-2)	לכל צומת חשב את העומס על כל הכבישים בו כולל מנגנוני הניבוי
-3)	חלק את זמן המחזור ע"פ יחס העומס בין הכבישים, כולל מנגנוני פיצוי
-על הצומת להחזיק תור מסודר ע"פ זמני הפתיחה של הרמזורים בצומת.
-בנוסף עבןר צומת עם k כבישים נקבץ כל n מחזורים למחזור פיצוי אחד גדול ונפצה את הרמזור ה-i במחזור ה-(n-k+i).
-אם במחזור i שדורש את פיצוי הרמזור ה-i העומס על i נמוך ולא דורש פיצוי, אנו מאפסים את הפיצוי של i כי כבר אין בו בעיה של עומס. אם הפיצוי של הרמזור ה-i מהפעם הקודמת לא הספיק, נכפיל את זמן הפיצוי שנשאר בפקטור מסויים קטן מ-1 ונעביר אותו הלאה למחזור הפיצוי הבא. נקבע סף עליון מסויים שאסור למחזור לעבור, על מנת שזמני הפיצוי לא ישאפו לאינסוף בצמתים שבהם התנועה עמוסה באופן קבוע.
-Overload = roadOverload + profitOverload + compensationOverload
-trafficLightOverloadTimei = periodTime * (overloadi / (sum of all roads' overloads))
+from the road perspective:
+the weight of every standing car is 1. The weight of every moving car is the length it has drove  on the road divided by the whole road length. As the car drives more on the road its weight increases. We will decide on a constant length for a car and calculate how many cars the road can contain. A road with a full capacity which ever length it has, cannot have more cars enter to it. Therefore, the overload is calculation consider the road length and not only the number of cars on it. 
+For every road we open all its traffic lights together. 
+From the crossroad perspective:
+After calculating the overload for each road, we have to calculate the overload for the whole crossroad. 
+The crossroad works in periods. all periods has the same time. period is a time in which all the traffic light in the crossroad were open once.
+The crossroad sums the overloads from all its roads, and then for every road it divides its overload in the sum and multiply by the period time. This is the time the road's traffic lights will be open in this period. Every period we will sort the roads such that the road with the most opening time will be open first, then the nest one, until we get to open the road with the least open time.
+Every period time consist of an average open time for a road multiplied by the number of roads in the crossroad. For every period, a road that was opened less then the average time, save the difference, and sum it up all the differences from all the other periods. Evey few periods, we take that sum and multiply it by a factor, and then add the result to the time of the current period. This addition called compensation time. Every period will have no more than one compensated road.  We will define a compensation period as a collection of periods in which every road was compensated once. After a road was compensated, its compensation counter is assigned by zero. The compensations of the road will occure in the last periods of the compensation period.
+For example, if a crossroad has four roads {r1,r2,r3,r4}, and a compensation period consists of 8 periods, then:
+In period 5 we compensate road r1
+In period 6 we compensate road r2
+In period 7 we compensate road r3
+In period 8 we compensate road r4
+And then we start a new compensation period.
 
-רמזור ללא מכוניות וללא צפי למכוניות יפתח לזמן מינימלי בלבד. לכן הזמן המקסימלי שנוכל לפתוח כל רמזור הוא:
-periodTime – 3*minTime
+A traffic light with no cars will be opened only for the minimum time. This for the rare case when there is a car with a malfunction so it does not appear in our system.
 
+To sum up, the algorithm for every period is:
+1)For every crossroad:
+1.1) For every road:
+1.1.1) For every car on the road:
+1.1.1.1) Calculate the car's overload
+			1.1.2) sum all the cars overloads
+		1.2) sum all the roads overloads
+		1.3)for every road:
+			1.3.1) roadOpentime  periodTime*(roadOverload/crossroadOverload)
+			1.3.2)if(the road needs to be compensated)
+				1.3.2.1) roadOpenTime  roadOpenTime + compensationTime
+	
+Then we continue to tick the clock until the next period.
+****

@@ -30,7 +30,7 @@ a car that stops added to the stoppedCars value and subtracted from the moving c
 carsLeft: in every opening of the trafficlight, according to the time it was opened we can know how many cars left the road. Every two second another car is leaving.
 
 After the trafficlight closed again we will assign:
-stoppedCars  max{0, stoppedCars-carsLeft}
+stoppedCars <-- max{0, stoppedCars-carsLeft}
 
 algorithm explanation in words:
 
@@ -59,8 +59,8 @@ To sum up, the algorithm for every period is:
 			1.1.2) sum all the cars overloads
 		1.2) sum all the roads overloads
 		1.3)for every road:
-			1.3.1) roadOpentime  periodTime*(roadOverload/crossroadOverload)
+			1.3.1) roadOpentime <-- periodTime*(roadOverload/crossroadOverload)
 			1.3.2)if(the road needs to be compensated)
-				1.3.2.1) roadOpenTime  roadOpenTime + compensationTime
+				1.3.2.1) roadOpenTime <-- roadOpenTime + compensationTime
 	
 Then we continue to tick the clock until the next period.

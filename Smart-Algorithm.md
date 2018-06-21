@@ -4,40 +4,70 @@
 Variables:
 
 
+
 Overload: the calculated overload on a road
+
 carsNum: number of cars on the road
+
 carLength: the length of a car (this an arbitrary constant predetermined value), to simplify the calculation, all cars will have the same length.
+
 stoppedCars: number of cars that stopped on the road.
+
 movingCarsNum: the number of cars that are still moving on the road and did not stop yet.
+
 roadLength: the length of the road.
+
 passedLength: the distance that a car drive on the road since it entered the road until now.
+
 roadAvarageSpeed: the average speed on the road. We can also put here the road's speed limit.
+
 timeUntilStop: the time that will take the car to stop.
+
+
 When a car enters the road, it has to pass all the length from the road start to the last standing car on the road:
+
 lengthUntilStop = (roadLength – carNum*carsLength) – passedLength
+
 the time that will take a car to stop is:
+
 timeUntilStop = lengthUntilStop/roadAvarageSpeed
+
 carOverload: every car gets a congestion factor that calculated by:
+
 carOverload = [1-(lengthUntilStop/lengthFromStartUntilStop)]
+
 it always satisfies the condition 0<= carOverload <= 1
+
 totalOverload:
+
 totalOverload = stoppedCars + sumOfAllCarOverloads
+
 carsFitInRoad: the capacity of how many cars can the road contain.
+
 carsFitInRoad = roadLength/carLength
+
 and finally we will calculate the overload on the road:
+
 roadOverload = totalOverload/carsFitInRoad
+
 a car that stops added to the stoppedCars value and subtracted from the moving carsNumber.
+
 carsLeft: in every opening of the trafficlight, according to the time it was opened we can know how many cars left the road. Every two second another car is leaving.
 
 After the trafficlight closed again we will assign:
+
 stoppedCars <-- max{0, stoppedCars-carsLeft}
 
 algorithm explanation in words:
 
 from the road perspective:
+
 the weight of every standing car is 1. The weight of every moving car is the length it has drove  on the road divided by the whole road length. As the car drives more on the road its weight increases. We will decide on a constant length for a car and calculate how many cars the road can contain. A road with a full capacity which ever length it has, cannot have more cars enter to it. Therefore, the overload is calculation consider the road length and not only the number of cars on it. 
 For every road we open all its traffic lights together. 
+
+
 From the crossroad perspective:
+
 After calculating the overload for each road, we have to calculate the overload for the whole crossroad. 
 The crossroad works in periods. all periods has the same time. period is a time in which all the traffic light in the crossroad were open once.
 The crossroad sums the overloads from all its roads, and then for every road it divides its overload in the sum and multiply by the period time. This is the time the road's traffic lights will be open in this period. Every period we will sort the roads such that the road with the most opening time will be open first, then the nest one, until we get to open the road with the least open time.

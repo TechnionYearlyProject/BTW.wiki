@@ -12,7 +12,9 @@ Activating BTW:
 In the IDE, in the project hierarchy, go to the java file in the path:
 BTW-Project/BTW-Application/src/main/java/il/ac/Technion/cs/yp/btw/app/BTW.java
 In the line of the class declaration of  BTW click the little green play button, and then choose "Run 'BTW.main()'".
+
 The program user interface:
+----------------------------
 "Choose Running Configuration" screen:
 when activating BTW, the first screen you will encounter is the "Choose Running Configuration" screen. In this screen you have five options to choose from:
 1.	"Map From DB": the user writes a name of a map that is already exists in the data base. Which means he have created it or loaded it from a file and saved it to the data base in the past. As the user writes the map's name, a scroll bar will open with suggested maps, according to the name he has typed so far. The user can use the Up and Down keyboard keys to navigate in the scroll bar and Enter to choose map. he can also scroll and click on the map name with the mouse. this map insertion is only valid for the "Learning mode" and "Compare Different Algorithms" options. The other options get their maps in other screens.

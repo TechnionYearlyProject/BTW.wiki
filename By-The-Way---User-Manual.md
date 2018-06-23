@@ -6,7 +6,9 @@ To control the program, the user will have to go through its interface. We will 
 Prerequisites:
 --------------
 To be able to run the program on your computer you need to have Intellij IDE by JetBrains installed on your PC. Then you must have all BTW files in a path on your computer (all the directories in the path must be named in English). After having all those, import our "BTW-Project" directory as a maven project to the Intellij IDE. Also, if you wish to use our data base you need to have an internet connection.
+
 Activating BTW:
+---------------
 In the IDE, in the project hierarchy, go to the java file in the path:
 BTW-Project/BTW-Application/src/main/java/il/ac/Technion/cs/yp/btw/app/BTW.java
 In the line of the class declaration of  BTW click the little green play button, and then choose "Run 'BTW.main()'".

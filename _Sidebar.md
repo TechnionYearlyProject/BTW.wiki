@@ -1,1 +1,0 @@
-By The Way - User Mannual

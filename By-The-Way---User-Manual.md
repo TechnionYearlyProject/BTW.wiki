@@ -1,3 +1,4 @@
+========================
 By The Way - User manual
 By The Way is a program made in order to examine the effectiveness of different traffic lights control algorithms over a desired map. The program enables to simulate a city traffic in real or in a speedup time. User can choose to create a new map or to insert an existing map to the simulator. While simulation is running, the program writes to a log. After running the simulation, the user can open the log and analyze the system's behavior.
 To control the program, the user will have to go through its interface. We will now explain how to operate the system and exploit the different options the program offers.

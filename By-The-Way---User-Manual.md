@@ -4,6 +4,7 @@ By The Way is a program made in order to examine the effectiveness of different 
 To control the program, the user will have to go through its interface. We will now explain how to operate the system and exploit the different options the program offers.
 
 Prerequisites:
+--------------
 To be able to run the program on your computer you need to have Intellij IDE by JetBrains installed on your PC. Then you must have all BTW files in a path on your computer (all the directories in the path must be named in English). After having all those, import our "BTW-Project" directory as a maven project to the Intellij IDE. Also, if you wish to use our data base you need to have an internet connection.
 Activating BTW:
 In the IDE, in the project hierarchy, go to the java file in the path:

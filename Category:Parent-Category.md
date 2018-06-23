@@ -1,1 +1,1 @@
-[[Category:New Category]]
+[[Category:New Category Name]]

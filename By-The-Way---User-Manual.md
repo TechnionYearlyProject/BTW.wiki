@@ -110,7 +110,7 @@ If the user is satisfied with the map he can click the "Accept Map" button and g
 In this screen the user gets to choose all three elements effecting the simulation behavior. The simulation's behavior consists of: the vehicle movements, the traffic light manager algorithm and the navigator manager algorithm. 
 The parameters to configure a simulation behavior are:
 
-1.	Choose Vehicle File: this parameter is optional. It allows the user to insert vehicles from a json file in our format (will be explained later) and let them drive on the map. Every vehicle has a source, a destination and a start time. The user can add the vehicle file either by writing in the "insert file URL" bar the path to the file, or by clicking the brows button (the paper clip icon) and choose his vehicles file.
+1.	Choose Vehicle File: this parameter is optional. It allows the user to insert vehicles from a json file in our [vehicles geoJson format](#The-GeoJsom-Vehicles-File-Format) and let them drive on the map. Every vehicle has a source, a destination and a start time. The user can add the vehicle file either by writing in the "insert file URL" bar the path to the file, or by clicking the brows button (the paper clip icon) and choose his vehicles file.
 2.	Choose Traffic Light Manager: here the user chooses the behavior of the traffic lights in the simulation by using a radio button. The options are:
     * Naive Manager: for every crossroad it will iterate its roads. for every road in the crossroad it will open its traffic lights for a constant time and then close them and go the next road.
     * Simple Manager: works just like the Naïve manager. But if a road does not have cars on it, it does not open it.
@@ -142,7 +142,7 @@ This window show:
 
 ### "Choose Simulations" screen:
 this screen allows the user to compare different behaviors on a chosen map, and later look on their statistics. the user needs to choose the following three parameters:
-1.	"Choose vehicles file": the user need to insert a vehicle file in the json format we have defined. The user can insert the file either by typing the path to "Insert file URL" bar or by clicking the brows button (paper clip icon) and choose the file from the browser.
+1.	"Choose vehicles file": the user need to insert a vehicle file in the [ vehicles geoJson format](#The-GeoJsom-Vehicles-File-Format) we have defined. The user can insert the file either by typing the path to "Insert file URL" bar or by clicking the brows button (paper clip icon) and choose the file from the browser.
 2.	"First Configuration"
 3.	"Second Configuration"
 the first and second configurations has the same structure. In each of them the user needs to configure the behavior by choosing a traffic light manager and a navigation manager. Each of the managers has a radio button.

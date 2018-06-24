@@ -35,7 +35,13 @@ To control the program, the user will have to go through its interface. We will 
 
 Instalation Instructions:
 --------------
-To be able to run the program on your computer you need to have Intellij IDE by JetBrains installed on your PC. Then you must have all BTW files in a path on your computer (all the directories in the path must be named in English). After having all those, import our "BTW-Project" directory as a maven project to the Intellij IDE. Also, if you wish to use our data base you need to have an internet connection.
+* make sure you have:
+* jdk 1.8, or a more advanced version of the jdk, if not, download here: http://www.oracle.com/technetwork/java/javase/downloads/index.html
+* apache maven, if not, download here: https://maven.apache.org/download.cgi
+* an IDE that enables to run java code, and supports maven projects, we suggest Jetbrain's Intellij IDE, which you can download here: https://www.jetbrains.com/idea/download/#section=windows
+* Then you must have all BTW files in a path on your computer (all the directories in the path must be named in English, without spaces). 
+* After having all those, import our "BTW-Project" directory as a maven project to the Intellij IDE.
+* If you wish to use our data base you need to have an internet connection.
 
 <a name="Activating-BTW"/>
 

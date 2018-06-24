@@ -1,4 +1,4 @@
-[Table of Contents](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Table-of-Contents)
+[Table of Contents](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Table-of-Contents)  
 [By The Way User manual](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#By-The-Way-User-manual)  
 [Prerequisites](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Prerequisites)  
 [Activating BTW](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Activating-BTW)  

@@ -1,6 +1,6 @@
 [Table of Contents](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Table-of-Contents)  
 [By The Way User manual](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#By-The-Way-User-manual)  
-[Instalation Instructions](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Instalation-Instructions)
+[Instalation Instructions](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Instalation-Instructions)  
 [Activating BTW](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Activating-BTW)  
 [The program's user interface](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#The-program-user-interface)  
   * ["Choose Running Configuration" screen](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Choose-Running-Configuration-screen)  

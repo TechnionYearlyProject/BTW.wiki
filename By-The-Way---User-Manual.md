@@ -3,7 +3,7 @@
 ##### Table of Contents  
 [Table of Contents](#Table-of-Contents)  
 [By The Way User manual](#By-The-Way-User-manual)  
-[Prerequisites](#Prerequisites)  
+[Instalation Instructions](#Instalation-Instructions)  
 [Activating BTW](#Activating-BTW)  
 [The program's user interface](#The-program-user-interface)  
   * ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen)  
@@ -29,9 +29,9 @@ By The Way - User manual
 By The Way is a program made in order to examine the effectiveness of different traffic lights control algorithms over a desired map. The program enables to simulate a city traffic in real or in a speedup time. User can choose to create a new map or to insert an existing map to the simulator. While simulation is running, the program writes to a log. After running the simulation, the user can open the log and analyze the system's behavior.
 To control the program, the user will have to go through its interface. We will now explain how to operate the system and exploit the different options the program offers.
 
-<a name="Prerequisites"/>
+<a name="Instalation-Instructions"/>
 
-Prerequisites:
+Instalation Instructions:
 --------------
 To be able to run the program on your computer you need to have Intellij IDE by JetBrains installed on your PC. Then you must have all BTW files in a path on your computer (all the directories in the path must be named in English). After having all those, import our "BTW-Project" directory as a maven project to the Intellij IDE. Also, if you wish to use our data base you need to have an internet connection.
 

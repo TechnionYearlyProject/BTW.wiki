@@ -16,3 +16,4 @@
   * ["Prepare Map and Vehicle Config" screen](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Prepare-Map-and-Vehicle-Config-screen)
   * ["Learning" screen](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Learning-screen)
   * [The GeoJsom Map Format](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#GeoJsom-Map-Format)
+  * [The GeoJsom Vehicles File Format](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#The-GeoJsom-Vehicles-File-Format)

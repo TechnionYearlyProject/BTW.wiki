@@ -18,6 +18,7 @@
   * ["Statistics Comparison" screen](#Statistics-Comparison-screen)
   * ["Prepare Map and Vehicle Config" screen](#Prepare-Map-and-Vehicle-Config-screen)
   * ["Learning" screen](#Learning-screen)
+  * [The GeoJsom Map Format](#GeoJsom-Map-Format)  
 
 
 <a name="By-The-Way-User-manual"/>
@@ -64,7 +65,7 @@ when activating BTW, the first screen you will encounter is the "Choose Running 
 ### "Choose Map" screen: 
 This screen allows the user to choose which map he wants to run his simulation on. There are three different options suggested:
 1.	"Load Map From DB": in case the user has created a map in the past and saved it to the data base, he can choose to open again the same map. All the user has to do is to click the "Insert Map Name" bar and type the map's name. While typing, a scroll window will open under the bar, suggesting all the maps in the data base which their name contains the sequence that was typed so far. The user will have to choose the wanted map and then click on the "Load" button under the "Insert Map Name" bar.
-2.	"Insert Map URL": if the user has a map saved on his local computer as a geoJson file in our specific format (will be described later) he can load it to the simulation. The user has two options for providing the path. The first option is to click the "Insert Map URL" bar and type the full path to his file. The second option is to click the button with the paper clip icon located right to the "Insert Map URL" bar. When clicking on this icon a browser window will be opened. The user can then browse his computer and choose the map file. After choosing the geoJson file (using either of the possible options) the user will click the "Load File" button located under the "Insert Map URL" bar. Then the map will be loaded to the simulation.
+2.	"Insert Map URL": if the user has a map saved on his local computer as a geoJson file in our specific [format](#GeoJsom-Map-Format) (will be described later) he can load it to the simulation. The user has two options for providing the path. The first option is to click the "Insert Map URL" bar and type the full path to his file. The second option is to click the button with the paper clip icon located right to the "Insert Map URL" bar. When clicking on this icon a browser window will be opened. The user can then browse his computer and choose the map file. After choosing the geoJson file (using either of the possible options) the user will click the "Load File" button located under the "Insert Map URL" bar. Then the map will be loaded to the simulation.
 3.	"Generate New Map": if the user does not have a previous generated map, he can choose to randomize a new one. Providing the right parameters to the map will be explained later. Choosing this alternative, there are two kinds of maps the user can choose from. Using the radio button, the user can choose between "Grid Road" and "Free Form". "Grid Road" is a map with only horizontal and vertical roads, as appropriate to the USA model. Marking this option in the radio button will advance the user to the ["Generate Grid City" screen](#Generate-Grid-City-screen). The second option in the radio button is the "Free Form". This option will generate a map in the European Voronoi model. Marking this option will advance the user to ["Generate Free Form City" screen](#Generate-Free-Form-City-screen). When the user has marked his wished map kind, all that left is to click the "Generate" button under the radio button. Than he will move to the ["Verify Map"](#Verify-Map-screen) screen. If the user will accept the map he will be moved to one of the screens previously described in this section.
 4.	Back: if the user wants to go back to the ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen) he will click on the "Back" button in the upper right corner of the screen.
 
@@ -189,7 +190,7 @@ this screen allows the user to prepare the files and data base before running a 
     * Name of File: the user will choose the generated file name and type it in the bar.
     * Insert Vehicle File URL: here the user will provide a path to save the file. He can do it either by typing the path in the bar, or by clicking the paper clip icon, open the browser and choose it from there.
     * After the user chose the all the parameters, all he has to do is to click the "Generate Vehicles" button and the file will be created.
-2.	"Save Map From File": this option allows the user to take a map from a file in our geoJson format, and upload it to the data base. In the "Name In Data Base" bar, the user will type the name he wants the map to have in the data base. To add the geoJson file the user can either type the path to the file, or click the brows button (paper clip icon) and choose the file in the browser. Then the user will click the "Load File" button to upload the map to the data base.
+2.	"Save Map From File": this option allows the user to take a map from a file in our [geoJson format](#GeoJsom-Map-Format), and upload it to the data base. In the "Name In Data Base" bar, the user will type the name he wants the map to have in the data base. To add the geoJson file the user can either type the path to the file, or click the brows button (paper clip icon) and choose the file in the browser. Then the user will click the "Load File" button to upload the map to the data base.
 3.	"Generate New Map": this allows the user to randomize a new map. if the user does not have a previous generated map, he can choose to randomize a new one. Providing the right parameters to the map will be explained later. Choosing this alternative, there are two kinds of maps the user can choose from. Using the radio button, the user can choose between "Grid Road" and "Free Form". "Grid Road" is a map with only horizontal and vertical roads, as appropriate to the USA model. Marking this option in the radio button will advance the user to the ["Generate Grid City" screen](#Generate-Grid-City-screen). The second option in the radio button is the "Free Form". This option will generate a map in the European Voronoi model. Marking this option will advance the user to ["Generate Free Form City" screen](#Generate-Free-Form-City-screen). When the user has marked his wished map kind, all that left is to click the "Generate Map" button under the radio button. Than he will move to one of the screens previously described in this section.
 4.	"Back": the back button takes the user back to the ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen).
 
@@ -205,5 +206,19 @@ this screen allows the user to apply machine learning methods on a map from the 
 3.	Choose Vehicle File To Load: the user will insert the path to the vehicle file in the bar, and then click on the "Load" button to load it.
 4.	Start Learning: after the user is done configuring all the parameters he will click the "Start Learning" button to activate the learning mode simulation.
 5.	"Back": the back button takes the user back to the ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen).
+
+
+<a name="GeoJsom-Map-Format"/>
+
+### The GeoJsom Map Format:
+The map is written in a GeoJson format, which has been costumed to the needs of the system. This format was chosen due its ease of use and the adjustments were made in order to properly maintain the components and characteristics of the map.
+The map consists of roads, traffic lights, intersections, and streets (which can hold several roads), with roads and streets represented by line objects, and traffic lights and crossroads represented by point objects.
+Features and assumptions of each of the existing objects in the system:
+  * Road type object: A road is defined by a name, length (in meters) ,overload on the road and a source node and a destination node, where each node is defined by x and y coordinates.
+  * Traffic light type object: A traffic light is defined by name, x and y coordinates, length (in meters) and overload on the road.
+Assumption: The name of a traffic light is int the format :  form ... to ... When in the first place where the blanks are placed,  the road from which you turn at the traffic light need to be placed, and in the second place the road to which you pass need to be placed.
+  * Crossroad type object: A traffic light is defined by name, x and y coordinates.
+  * Street type object: Street is defined by a name and a string of roads' names contained in it (chained in a string).
+Restrictions: In the state of construction of a map using generation, street length can be at most 2000m.
 
 

@@ -9,14 +9,24 @@ For this purpose, we designed the smart navigation algorithm (choose StatisticsN
 
 ***
     1) partialRoute <- [sourceRoad]
+
     2) time <- timeToStartDriving
+
     3) statistics <- getStatisticsForTime(time) 
+
     4) while partialRoute[last] != destinationRoad
+
        4.1) tmpRoute <- A*(partialRoute[last], destination, statistics)
+
        4.2) nextRoad <- tmpRoute[2]
+
        4.3) partialRoute <- partialRoute + [nextRoad]         (appending)
+
        4.4) nextTime <- statistics.getExpectedTimeOnRoadAt(nextRoad, time)
+
        4.5) time <- time + nextTime
+
        4.6) statistics <- getStatisticsForTime(time)
+
     5) return partialRoute 
 ***

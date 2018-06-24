@@ -15,3 +15,4 @@
   * ["Statistics Comparison" screen](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Statistics-Comparison-screen)
   * ["Prepare Map and Vehicle Config" screen](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Prepare-Map-and-Vehicle-Config-screen)
   * ["Learning" screen](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#Learning-screen)
+  * * [The GeoJsom Map Format](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---User-Manual#GeoJsom-Map-Format)

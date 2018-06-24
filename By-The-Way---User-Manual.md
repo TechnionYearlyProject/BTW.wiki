@@ -19,6 +19,8 @@
   * ["Prepare Map and Vehicle Config" screen](#Prepare-Map-and-Vehicle-Config-screen)
   * ["Learning" screen](#Learning-screen)
   * [The GeoJsom Map Format](#GeoJsom-Map-Format)  
+  * [The GeoJsom Vehicles File Format](#The-GeoJsom-Vehicles-File-Format)
+
 
 
 <a name="By-The-Way-User-manual"/>
@@ -224,3 +226,30 @@ Assumption: The name of a traffic light is int the format :  form ... to ... Whe
 Restrictions: In the state of construction of a map using generation, street length can be at most 2000m.
 
 
+<a name="The-GeoJsom-Vehicles-File-Format"/>
+
+### The GeoJsom Vehicles File Format:
+Vehicles File decribes helps us define part of the configuration of a simulation, by defining vehicles to be added in the simulation, in the scope of one day (24 hours, from 00:00:00 until 23:59:59), including source, destination, and time the vehicle starts to drive, with the following parameters:
+- sourceRoad - Json string with the source road's name
+- sourceRatio - The part of the road the vehicle is statring from, has to be between 0.0 to 1.0.
+- destinationRoad - Json string with the destination road's name
+- destinationRatio - The part of the road the vehicle is going to, has to be between 0.0 to 1.0.
+- timeOfDrivingStart - Json string in the following format: "HH:MM:SS", which desribes the exact time of the day the vehicle starts to drive from his source, to his destination.
+The file is of a Json format, and all of the vehicles are in a Json array, according to the following structure:
+[
+  {
+    "sourceRoad": "source road name",
+    "sourceRatio": 0.0,
+    "destinationRoad": "destination road name",
+    "destinationRatio": 1.0,
+    "timeOfDrivingStart": "HH:MM:SS"
+  },
+  ...
+  {
+    "sourceRoad": "source road name",
+    "sourceRatio": 0.0,
+    "destinationRoad": "destination road name",
+    "destinationRatio": 1.0,
+    "timeOfDrivingStart": "HH:MM:SS"
+  }
+]

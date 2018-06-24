@@ -1,7 +1,7 @@
 <a name="Table-of-Contents"/>
 
 ##### Table of Contents  
-[Table of Contents](#Table-of-Contents)
+[Table of Contents](#Table-of-Contents)  
 [By The Way User manual](#By-The-Way-User-manual)  
 [Prerequisites](#Prerequisites)  
 [Activating BTW](#Activating-BTW)  

@@ -148,7 +148,7 @@ This window show:
 
 ### "Choose Simulations" screen:
 this screen allows the user to compare different behaviors on a chosen map, and later look on their statistics. the user needs to choose the following three parameters:
-1.	"Choose vehicles file": the user need to insert a vehicle file in the [ vehicles geoJson format](#The-GeoJsom-Vehicles-File-Format) we have defined. The user can insert the file either by typing the path to "Insert file URL" bar or by clicking the brows button (paper clip icon) and choose the file from the browser.
+1.	"Choose vehicles config": There's a radio button that lets the user choose if he wants to input a vehicle file or generate new vehicle entries. If he chose the file option, the user needs to insert a vehicle file in the [ vehicles geoJson format](#The-GeoJsom-Vehicles-File-Format) we have defined. The user can insert the file either by typing the path to "Insert file URL" bar or by clicking the brows button (paper clip icon) and choose the file from the browser. If he chose the generate option he needs to insert a valid number of vehicles to generate (2-10000)
 2.	"First Configuration"
 3.	"Second Configuration"
 the first and second configurations has the same structure. In each of them the user needs to configure the behavior by choosing a traffic light manager and a navigation manager. Each of the managers has a radio button.

@@ -1,7 +1,5 @@
 
 ##### Table of Contents  
-[Headers](#headers)  
-[Emphasis](#emphasis)  
 [By The Way User manual](#By-The-Way-User-manual)  
 [Prerequisites](#Prerequisites)  
 [Activating BTW](#Activating-BTW)  
@@ -9,7 +7,16 @@
   * ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen)  
   * ["Choose Map" screen](#Choose-Map-screen)  
   * ["Generate Grid City" screen](#Generate-Grid-City-screen) 
-  * ["Generate Free Form City" screen:](#Generate-Free-Form-City-screen) 
+  * ["Generate Free Form City" screen](#Generate-Free-Form-City-screen) 
+  * ["Verify Map" screen](#Verify-Map-screen)
+  * ["Choose Simulation" screen](#Choose-Simulation-screen)
+  * [The Simulation Running Screen](#The-Simulation-Running-Screen)
+  * ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen)
+  * ["Choose Simulations" screen](#Choose-Simulations-screen)
+  * ["Statistics Comparison" screen](#Statistics-Comparison-screen)
+  * ["Prepare Map and Vehicle Config" screen](#Prepare-Map-and-Vehicle-Config-screen)
+  * ["Learning" screen](#Learning-screen)
+
 
 
 
@@ -39,9 +46,9 @@ To be able to run the program on your computer you need to have Intellij IDE by 
 
 Activating BTW:
 ---------------
-In the IDE, in the project hierarchy, go to the java file in the path:
+In the IDE, in the project explorer, go to the java file in the path:
 BTW-Project/BTW-Application/src/main/java/il/ac/Technion/cs/yp/btw/app/BTW.java
-In the line of the class declaration of  BTW click the little green play button, and then choose "Run 'BTW.main()'".
+In the line of the class declaration of BTW click the little green play button, and then choose "Run 'BTW.main()'".
 
 <a name="The-program-user-interface"/>
 
@@ -54,8 +61,8 @@ The program user interface:
 ### "Choose Running Configuration" screen:
 
 when activating BTW, the first screen you will encounter is the "Choose Running Configuration" screen. In this screen you have five options to choose from:
-1.	"Map From DB": the user writes a name of a map that is already exists in the data base. Which means he have created it or loaded it from a file and saved it to the data base in the past. As the user writes the map's name, a scroll bar will open with suggested maps, according to the name he has typed so far. The user can use the Up and Down keyboard keys to navigate in the scroll bar and Enter to choose map. he can also scroll and click on the map name with the mouse. this map insertion is only valid for the "Learning mode" and "Compare Different Algorithms" options. The other options get their maps in other screens.
-2.	Learning Mode: by clicking the "Start Learning" button, the user will be moved to the "Verify Map" screen. If the user will accept the map he will go the "Learning" screen. The learning mode enables the user to run a long simulation and apply machine learning methods on it.
+1.	"Map From DB": the user writes a name of a map that is already exists in the data base. Which means he has created it or loaded it from a file and saved it to the data base in the past. As the user writes the map's name, a scroll bar will open with suggested maps, according to the name he has typed so far. The user can use the Up and Down keyboard keys to navigate in the scroll bar and Enter to choose map. he can also scroll and click on the map name with the mouse. this map insertion is only valid for the "Learning mode" and "Compare Different Algorithms" options. The other options get their maps in other screens.
+2.	Learning Mode: The learning mode enables the user to run a long simulation and apply machine learning methods on it. by clicking the "Start Learning" button, the user will be moved to the [["Verify Map"|Verify-Map-screen]] screen. If the user will accept the map he will go the [["Learning" screen|Learning-screen]].
 3.	"Compare Different Algorithms": by clicking the "Compare" button under "Compare Different Algorithms", the user chooses to make a comparison between two behavior setups on the same map. After choosing a map from the database and clicking the "compare" button, the user is moved to the "Verify Map" screen. If the user accepts the map, then he is moved to the "Choose Simulation" screen.
 4.	Live Simulation: by clicking the "Start Simulation" button under "Live Simulation" the user chooses to simulate a map in a real time. This gives the user the ability to see the maps behavior and inspect it while the traffic is running. the time passes in the simulation will be the exact time the user will wait in the reality. Clicking on this button will move us to a screen called "Choose Map" on which we will explain later.
 5.	Prepare Map and Vehicles Config: this option enables the user to prepare before running the simulation. By clicking the "Prepare" button the program will move the user to the "Prepare Map and Vehicles Config" screen.
@@ -95,9 +102,13 @@ There is an input check for every argument value inserted by the user. When clic
 
 After finishing to set all parameters the user needs to click the "Generate" button which will start the map generation process. While the map is being generated there is an animation of a spinning wheel. When the generation is done, the user is moved to the next screen called "Verify Map".
 
+<a name="Verify-Map-screen"/>
+
 ### "Verify Map" screen:
  the user gets to this screen after the map was generated or loaded to our program. Here the Map is being presented so he can have an impression whether he likes it or wants another one. The user can scroll with the mouse on the map to zoom in and out. The zoom is done on the location of the mouse on the map. The user can also drag the map to all directions.
 If the user is satisfied with the map he can click the "Accept Map" button and go to the next screen. If the user does not want to work with the presented map he can click the "Home" button icon on the right up corner and go back to the "Choose Running Configuration" screen.
+
+<a name="Choose-Simulation-screen"/>
 
 ### "Choose Simulation" screen: 
 In this screen the user gets to choose all three elements effecting the simulation behavior. The simulation's behavior of: the vehicle movements, the traffic light manager algorithm and the navigator manager algorithm. 
@@ -113,6 +124,7 @@ The parameters to configure a simulation behavior are:
     - Statistics Navigation: calculate the vehicles rout at the start of the journey, occasionally, check for a better rout. If found the rout is changed to the better one
 When finished to set the behavior parameters click the "Start!" button to start the simulation.
 
+<a name="The-Simulation-Running-Screen"/>
 
 ### The Simulation Running Screen:
 in this screen the user will run the simulation on the map and will see how it behaves over time. To run the simulation, click the play button at the top right of the screen.
@@ -132,18 +144,7 @@ This window show:
 
 Now the user can run the simulation and see it in real time.
  
-
-### "Choose Running Configuration" screen:
-At the button of this screen there is the map itself. the user can scroll on map to zoom in and out. The zoom will be done on the location of the map. The map can also be dragged to all directions. On the map the user can see the roads and the traffic lights. The roads color changes according to the number of vehicles on them. A road with no vehicles will be colored in black. A road with a small number of vehicles will be green. When we pass another vehicles threshold the road becomes yellow. The next threshold is orange and the highest number of cars on road is colored in red.
-When clicking on a road a "Real Time Statistics" window pops up describing the road's state. This window show:
-•	Number of Vehicles
-•	Average speed (km/h)
-•	Length (meters)
-Now he user can run the simulation and see it in real time.
-
-
-
-
+<a name="Choose-Simulations-screen"/>
 
 ### "Choose Simulations" screen:
 this screen allows the user to compare different behaviors on a chosen map, and later look on their statistics. There are three things the user needs to choose here:
@@ -168,9 +169,7 @@ choose how the cars will navigate on the map from their source to their destinat
 
 When finishing to choose vehicle file and all the configurations, the user needs to click the "Start!" button on the right down corner of the screen. Now both simulations will run faster then real time. While they are running the user will see an animation of a spinning wheel. When they finish the user will move to the "Statistics Comparison" screen.
 
-
-
-
+<a name="Statistics-Comparison-screen"/>
 
 ### "Statistics Comparison" screen:
 in this screen we will see a table that compares between the two behaviors we chose in the "Choose Simulations" screen.
@@ -187,6 +186,9 @@ every row in the table has two sub-rows:
 
     * Avg. which represents the average for each row
     * Empty sub-row, where there will be a list of objects that took part of the simulation and the user can choose from. in "Driving Time for Vehicle" the user will choose vehicle, in "Driving Time on Road" the user will choose road.
+
+<a name="Prepare-Map-and-Vehicle-Config-screen"/>
+
 ### "Prepare Map and Vehicle Config" screen:
 this screen allows the user to prepare the files and data base before running a simulation. The screen offers three options:
 1.	"Create Vehicles File": if the user wants to create a new vehicles file, then he can choose the map that the vehicles will drive on and create vehicles file for that map in our json format. To create the map the user will have to fill all the following parameters:
@@ -199,6 +201,9 @@ this screen allows the user to prepare the files and data base before running a 
     * After the user chose the all the parameters, all he has to do is to is to press the "Generate Vehicles" button and the file will be created.
 2.	"Save Map From File": this option allows the user to take a map from a file in our geoJson format, and upload it to the data base. In the "Name In Data Base" bar, the user will type the name he wants the map to have in the data base. To add the geoJson file the user can either type the path to the file, or click the brows button (paper clip icon) and choose the file in the browser. Then the user will click the "Load File" button to upload the map to the data base.
 3.	"Generate New Map": this allows the user to randomize a new map. if the user does not have a previous generated map, he can choose to randomize a new one. Providing the right parameters to the map will be explained later. Choosing this alternative, there are two kinds of maps the user can choose from. Using the radio button, the user can choose between "Grid Road" and "Free Form". "Grid Road" is a map with only horizontal and vertical roads, as appropriate to the USA model. Marking this option in the radio button will advance the user to the "Generate Grid City" screen. The second option in the radio button is the "Free Form". This option will generate a map in the European Voronoi model. Marking this option will advance the user to "Generate Free Form City" screen. When the user has marked his wished map kind, all that left is to click the "Generate Map" button under the radio button. Than he will move to one of the screens previously described in this section.
+
+<a name="Learning-screen"/>
+
 ### "Learning" screen:
 this screen allows the user to apply machine learning methods on a map from the data base. Before activating the machine learning mode, the user will have to configure the following parameters:
 1.	Choose Unit For Learning Mode: the user will have to define the time unit the learning mode will use. There is a radio button allow us to choose the time unit and the options are:
@@ -207,5 +212,5 @@ this screen allows the user to apply machine learning methods on a map from the 
 •	Months
 2.	Insert Duration: the amount of the time units the user learning mode will exploit.
 3.	Choose Vehicle File To Load: the user will insert the path to the vehicle file in the bar, and then click on the "Load" button to load it.
-4.	Run Simulation: after the user is done configuring all the parameters he will click the "Run Simulation" button to activate the learning mode simulation.
+4.	Start Learning: after the user is done configuring all the parameters he will click the "Start Learning" button to activate the learning mode simulation.
 

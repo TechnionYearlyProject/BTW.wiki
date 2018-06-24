@@ -1,1 +1,1 @@
-sharon: finished to write the SmartTrafficLightManager algorithm and to test it. wrote a user manual for BTW in a wiki page.
+sharon: finished to write the SmartTrafficLightManager algorithm and to test it. wrote a user manual and the instalation instructions for BTW in a wiki pages.

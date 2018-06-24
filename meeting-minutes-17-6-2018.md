@@ -5,4 +5,4 @@ Shay: worked espacially on testing. Finished to test the DB Statistics Provider 
 
 Adam: finished work on final mockGUI, added tests, and almost finished generating vehicle file, and began working on option to save the vehicle file, and not only using it once.
 
-Guy: finished writing smart statistics learning. This weeK: Start Evaluation and Smart Statistics testing + INTEGRATION.
+Guy: finished writing smart statistics learning. This week: Start Evaluation and Smart Statistics testing + INTEGRATION.

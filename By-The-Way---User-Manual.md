@@ -189,7 +189,7 @@ this screen allows the user to prepare the files and data base before running a 
     * After the user chose the all the parameters, all he has to do is to click the "Generate Vehicles" button and the file will be created.
 2.	"Save Map From File": this option allows the user to take a map from a file in our geoJson format, and upload it to the data base. In the "Name In Data Base" bar, the user will type the name he wants the map to have in the data base. To add the geoJson file the user can either type the path to the file, or click the brows button (paper clip icon) and choose the file in the browser. Then the user will click the "Load File" button to upload the map to the data base.
 3.	"Generate New Map": this allows the user to randomize a new map. if the user does not have a previous generated map, he can choose to randomize a new one. Providing the right parameters to the map will be explained later. Choosing this alternative, there are two kinds of maps the user can choose from. Using the radio button, the user can choose between "Grid Road" and "Free Form". "Grid Road" is a map with only horizontal and vertical roads, as appropriate to the USA model. Marking this option in the radio button will advance the user to the ["Generate Grid City" screen](#Generate-Grid-City-screen). The second option in the radio button is the "Free Form". This option will generate a map in the European Voronoi model. Marking this option will advance the user to ["Generate Free Form City" screen](#Generate-Free-Form-City-screen). When the user has marked his wished map kind, all that left is to click the "Generate Map" button under the radio button. Than he will move to one of the screens previously described in this section.
-4.       "Back": the back button takes the user back to the ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen).
+4.	"Back": the back button takes the user back to the ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen).
 
 <a name="Learning-screen"/>
 
@@ -202,6 +202,6 @@ this screen allows the user to apply machine learning methods on a map from the 
 2.	Insert Duration: the amount of the time units the user learning mode will exploit.
 3.	Choose Vehicle File To Load: the user will insert the path to the vehicle file in the bar, and then click on the "Load" button to load it.
 4.	Start Learning: after the user is done configuring all the parameters he will click the "Start Learning" button to activate the learning mode simulation.
-5.       "Back": the back button takes the user back to the ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen).
+5.	"Back": the back button takes the user back to the ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen).
 
 

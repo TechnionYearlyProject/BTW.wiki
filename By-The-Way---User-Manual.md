@@ -205,7 +205,7 @@ this screen allows the user to apply machine learning methods on a map from the 
 •	Months
 2.	Insert Duration: the amount of the time units the user learning mode will exploit.there is an info icon next to it specifying the legal values.
 3.	Choose Numbers of Vehicles To Simulate: the user will insert the Number of vehicles he wants the learning algorithm to run with on the current simulation.
-4.	Start Learning: after the user is done configuring all the parameters he will click the "Start Learning" button to activate the learning mode simulation.
+4.	Start Learning: after the user is done configuring all the parameters he will click the "Start Learning" button to activate the learning mode simulation. while the learning is running, there is an animation of a spinning wheel. when the learning process is over, the animation disappears. after the learning is done, all the produced information is saved to the data base.
 5.	"Back": the back button takes the user back to the ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen).
 
 

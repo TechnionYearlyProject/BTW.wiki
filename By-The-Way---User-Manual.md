@@ -216,9 +216,11 @@ The map consists of roads, traffic lights, intersections, and streets (which can
 Features and assumptions of each of the existing objects in the system:
   * Road type object: A road is defined by a name, length (in meters) ,overload on the road and a source node and a destination node, where each node is defined by x and y coordinates.
   * Traffic light type object: A traffic light is defined by name, x and y coordinates, length (in meters) and overload on the road.
+
 Assumption: The name of a traffic light is int the format :  form ... to ... When in the first place where the blanks are placed,  the road from which you turn at the traffic light need to be placed, and in the second place the road to which you pass need to be placed.
   * Crossroad type object: A traffic light is defined by name, x and y coordinates.
   * Street type object: Street is defined by a name and a string of roads' names contained in it (chained in a string).
+
 Restrictions: In the state of construction of a map using generation, street length can be at most 2000m.
 
 

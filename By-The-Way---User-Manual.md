@@ -42,6 +42,7 @@ Activating BTW:
 In the IDE, in the project explorer, go to the java file in the path:
 BTW-Project/BTW-Application/src/main/java/il/ac/Technion/cs/yp/btw/app/BTW.java
 In the line of the class declaration of BTW click the little green play button, and then choose "Run 'BTW.main()'".
+these instructions are also appear in the [instalation instructions page](https://github.com/TechnionYearlyProject/BTW/wiki/By-The-Way---Installation-Instructions#Installation-Instructions)
 
 <a name="The-program-user-interface"/>
 

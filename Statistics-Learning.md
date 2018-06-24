@@ -10,7 +10,7 @@ The way we decided to address this problem is using learning rate.
 
 The learning rate is a scalar alpha in [0,1], and every time we update the statistics, we update it like so:
 ***
-statistics <- alpha*(newMeasure) + (1 - alpha)*(statistics)
+    statistics <- alpha*(newMeasure) + (1 - alpha)*(statistics)
 ***
 
 The value of alpha is determined using step decay. Step decay means:

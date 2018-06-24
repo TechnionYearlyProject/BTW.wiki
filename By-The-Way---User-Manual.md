@@ -18,16 +18,6 @@
   * ["Learning" screen](#Learning-screen)
 
 
-
-
-   
-<a name="headers"/>
-## Headers
-
-<a name="emphasis"/>
-
-
-
 <a name="By-The-Way-User-manual"/>
 
 By The Way - User manual
@@ -121,45 +111,43 @@ The parameters to configure a simulation behavior are:
     * Smart Manager: every crossroad is an individual unit. Every cross road calculates its overload by the overloads of its roads. Every road calculates its overload by the amount and state of the vehicles on it. The lights switching is done according to the current overload on the roads. algorithm described in the wiki page [["Smart Algorithm"|https://github.com/TechnionYearlyProject/BTW/wiki/Smart-Algorithm]].
 3.	Choose Navigation Manager: choose how the cars will navigate on the map from their source to their destination by using a radio button. The options are:
     - Naïve Navigation: when a vehicle starts its journey, the navigator will plan its rout using the A* algorithm. The rout will stay the same until the vehicle will arrive the destination.
-    - Statistics Navigation: calculate the vehicles rout at the start of the journey, occasionally, check for a better rout. If found the rout is changed to the better one
-When finished to set the behavior parameters click the "Start!" button to start the simulation.
+    - Statistics Navigation: calculate the vehicles rout at the start of the journey, also with A* algorithm. occasionally, check for a better rout. If found the rout is changed to the better one
+When finished to set the behavior parameters click the "Start!" button to start the [simulation](#The-Simulation-Running-Screen).
 
 <a name="The-Simulation-Running-Screen"/>
 
 ### The Simulation Running Screen:
 in this screen the user will run the simulation on the map and will see how it behaves over time. To run the simulation, click the play button at the top right of the screen.
 At the top of the screen there are the control buttons which are:
-1.	Choose Vehicles To Add: when pressing this button, a new button appears called "Add Vehicles" and a bar is opened just under it. In this bar you can choose how many vehicles you want to add to the map. The legal values domain here is 1-200. After writing the number of vehicle to add, the user need to press the "Add vehicle" button. After clicking "Add vehicles" the bar disappear, and the "Add Vehicles" button becomes "Adding…" button. The "Adding…" button will become again "Choose Vehicles To Add" button when all vehicle was added to the simulation. The user can use this button several times. For every click on the "Add vehicle" button a new group of vehicles will be added to drive on the map. All the vehicles in the same group starts with the same source destination and rout. Vehicles from the same group starts to drive in separated time intervals, which means every few seconds another one of them leaving from source to destination. 
+1.	Choose Vehicles To Add: when clicking this button, a new button appears called "Add Vehicles" and a bar is opened just under it. In this bar you can choose how many vehicles you want to add to the map. The legal values domain here is 1-200. After writing the number of vehicle to add, the user need to press the "Add vehicle" button. After clicking "Add vehicles" the bar disappear, and the "Add Vehicles" button becomes "Adding…" button. The "Adding…" button will become again "Choose Vehicles To Add" button when all vehicle was added to the simulation. The user can use this button several times. For every click on the "Add vehicle" button a new group of vehicles will be added to drive on the map. All the vehicles in the same group starts with the same source destination and rout. Vehicles from the same group starts to drive in separated time intervals, which means every few seconds another one of them leaving from source to destination. 
 2.	Clock: show how match time passed in the simulation. Can be played, paused and fast forward. The clock shows the time ticks every two seconds. It shows hours, minutes and seconds.
-3.	Fast forward button: this is icon is located right to the clock, with a shape of an arrow points right. When clicking on it, it skips ahead ten seconds of the simulation. To use it, the simulation mast be paused. It cannot be clicked while the simulation is playing.
-4.	Play button: this icon is located right to the fast-forward icon. When clicking on it the simulation is playing, and the button becomes a pause button (with a pause icon).
-5.	Home button: this button has a home icon and located right to the play button. Clicking it move the user to to "Choose Running Configuration" screen.
+3.	Fast forward button: this icon is located right to the clock, with a shape of an arrow that points right. When clicking on it, the simulation skips ahead ten seconds. To use it, the simulation must be paused. the user cannot click it while the simulation is playing.
+4.	Play button: this icon is located right to the fast-forward icon. When clicking on it the simulation is playing real time, and the button becomes a pause button (with a pause icon).
+5.	Home button: this button has a home icon and located right to the play button. Clicking it move the user to to ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen).
 
-At the button of this screen there is the map itself. the user can scroll on map to zoom in and out. The zoom will be done on the location of the map. The map can also be dragged to all directions. On the map the user can see the roads and the traffic lights. The roads color changes according to the number of vehicles on them. A road with no vehicles will be colored in black. A road with a small number of vehicles will be green. When we pass another vehicles threshold the road becomes yellow. The next threshold is orange and the highest number of cars on road is colored in red.
+At the button of this screen there is the map itself. the user can scroll on the map to zoom in and out. The zoom will be done on the location of the map. The map can also be dragged to all directions. The user can see on the map all the roads and the traffic lights. The roads' colors are changed according to the number of vehicles on the roads. A road with no vehicles will be colored in black. A road with a small number of vehicles will be green. When we pass a vehicles number threshold the road becomes yellow. The next threshold is orange and the highest threshold on road is colored in red.
 When clicking on a road a "Real Time Statistics" window pops up describing the road's state. 
 This window show:
 1.    Number of Vehicles
 2.    Average speed (km/h)
 3.    Length (meters)
 
-Now the user can run the simulation and see it in real time.
- 
 <a name="Choose-Simulations-screen"/>
 
 ### "Choose Simulations" screen:
-this screen allows the user to compare different behaviors on a chosen map, and later look on their statistics. There are three things the user needs to choose here:
+this screen allows the user to compare different behaviors on a chosen map, and later look on their statistics. the user needs to choose the following three parameters:
 1.	"Choose vehicles file": the user need to insert a vehicle file in the json format we have defined. The user can insert the file either by typing the path to "Insert file URL" bar or by clicking the brows button (paper clip icon) and choose the file from the browser.
 2.	"First Configuration"
 3.	"Second Configuration"
-the first and second configurations has the same structure. In each of them the user need to configure the behavior by choosing a traffic light manager and a navigation manager. Each of the managers has a radio button.
+the first and second configurations has the same structure. In each of them the user needs to configure the behavior by choosing a traffic light manager and a navigation manager. Each of the managers has a radio button.
 
 ###### Choose Traffic Light Manager:
 here the user chooses the behavior of the traffic lights in the simulation by using a radio button.
 The options are:
 
-  * Naive Manager: for every crossroad it will iterate its roads. for every road in the crossroad it will open its traffic lights for a constant time and then close them and go the next road.
+  * Naive Manager: for every crossroad it will iterate its roads. for every road in the crossroad it will open its traffic lights for a constant time and then close them and go to the next road.
   * Simple Manager: works just like the Naïve manager. But if a road does not have cars on it, it does not open it.
-  * Smart Manager: every crossroad is an individual unit. Every cross road calculates its overload by the overloads of its roads. Every road calculates its overload by the amount and state of the vehicles on it. The lights switching is done according to the current overload on the roads. algorithm described in the wiki page "Smart Algorithm".
+  * Smart Manager: every crossroad is an individual unit. Every cross road calculates its overload by the overloads of its roads. Every road calculates its overload by the amount and state of the vehicles on it. The lights switching is done according to the current overload on the roads. algorithm described in the wiki page [["Smart Algorithm"|https://github.com/TechnionYearlyProject/BTW/wiki/Smart-Algorithm]].
 
 ###### Choose Navigation Manager:
 choose how the cars will navigate on the map from their source to their destination by using a radio button. The options are:
@@ -167,7 +155,7 @@ choose how the cars will navigate on the map from their source to their destinat
   * Naïve Navigation: when a vehicle starts its journey, the navigator will plan its rout using the A* algorithm. The rout will stay the same until the vehicle will arrive the destination.
   * Statistics Navigation: calculate the vehicles rout at the start of the journey, occasionally, check for a better rout. If found the rout is changed to the better one.
 
-When finishing to choose vehicle file and all the configurations, the user needs to click the "Start!" button on the right down corner of the screen. Now both simulations will run faster then real time. While they are running the user will see an animation of a spinning wheel. When they finish the user will move to the "Statistics Comparison" screen.
+When finishing to choose vehicle file and all the configurations, the user needs to click the "Start!" button on the right down corner of the screen. Now both simulations will run faster then real time. While they are running the user will see an animation of a spinning wheel. When they finish the user will move to the ["Statistics Comparison" screen](#Statistics-Comparison-screen).
 
 <a name="Statistics-Comparison-screen"/>
 
@@ -193,14 +181,15 @@ every row in the table has two sub-rows:
 this screen allows the user to prepare the files and data base before running a simulation. The screen offers three options:
 1.	"Create Vehicles File": if the user wants to create a new vehicles file, then he can choose the map that the vehicles will drive on and create vehicles file for that map in our json format. To create the map the user will have to fill all the following parameters:
 
-    * Heavy Traffic Hours: there are two bars with a clock icon next to them. The left bar is the heavy traffic start time, and the right one is the end time. To decide the hours the user can either type the time he wants in the bar or click the clock icons. When clicking on a clock icon a widget of a clock will open. On its title there is the chosen time and on the bottom there is a drawing of a clock. To choose the hour the user click the hour in the title (left side of the colon) and then mark on the clock the hour he wants. To choose the minutes, the user needs to click the minutes on the title (right side of the colon) and then mark on the clock the minutes he wants. Finally, the user must choose if the time is am or pm. When finished, the user needs to click outside of the clock widget. The widget will be closed and the chosen time will appear in the matching bar.
+    * Heavy Traffic Hours: there are two bars with a clock icon next to them. The left bar is the heavy traffic start time, and the right one is the end time. To decide the hours the user can either type the time he wants in the bar or click the clock icons. When clicking on a clock icon a widget of a clock will open. On its title there is the chosen time and on the bottom there is a drawing of a clock. To choose the hour, the user click the hour in the title (left side of the colon) and then mark on the clock the hour he wants. To choose the minutes, the user needs to click the minutes on the title (right side of the colon) and then mark on the clock the minutes he wants. Finally, the user must choose if the time is am or pm. When finished, the user needs to click outside of the clock widget. The widget will be closed and the chosen time will appear in the matching bar.
     * Number of Vehicles: the number of vehicles we want to save in our file. the leagal values domain here is 2-10000.
     * DB Map Name: To choose the map, the user will click on the bar and then type the map name. the map must be in the data base. While typing, a scroll bar will be opened to suggest all the maps that match what the user has typed so far. The user can finish typing or choose from the suggested maps in the scroll bar.
     * Name of File: the user will choose the generated file name and type it in the bar.
     * Insert Vehicle File URL: here the user will provide a path to save the file. He can do it either by typing the path in the bar, or by clicking the paper clip icon, open the browser and choose it from there.
-    * After the user chose the all the parameters, all he has to do is to is to press the "Generate Vehicles" button and the file will be created.
+    * After the user chose the all the parameters, all he has to do is to click the "Generate Vehicles" button and the file will be created.
 2.	"Save Map From File": this option allows the user to take a map from a file in our geoJson format, and upload it to the data base. In the "Name In Data Base" bar, the user will type the name he wants the map to have in the data base. To add the geoJson file the user can either type the path to the file, or click the brows button (paper clip icon) and choose the file in the browser. Then the user will click the "Load File" button to upload the map to the data base.
-3.	"Generate New Map": this allows the user to randomize a new map. if the user does not have a previous generated map, he can choose to randomize a new one. Providing the right parameters to the map will be explained later. Choosing this alternative, there are two kinds of maps the user can choose from. Using the radio button, the user can choose between "Grid Road" and "Free Form". "Grid Road" is a map with only horizontal and vertical roads, as appropriate to the USA model. Marking this option in the radio button will advance the user to the "Generate Grid City" screen. The second option in the radio button is the "Free Form". This option will generate a map in the European Voronoi model. Marking this option will advance the user to "Generate Free Form City" screen. When the user has marked his wished map kind, all that left is to click the "Generate Map" button under the radio button. Than he will move to one of the screens previously described in this section.
+3.	"Generate New Map": this allows the user to randomize a new map. if the user does not have a previous generated map, he can choose to randomize a new one. Providing the right parameters to the map will be explained later. Choosing this alternative, there are two kinds of maps the user can choose from. Using the radio button, the user can choose between "Grid Road" and "Free Form". "Grid Road" is a map with only horizontal and vertical roads, as appropriate to the USA model. Marking this option in the radio button will advance the user to the ["Generate Grid City" screen](#Generate-Grid-City-screen). The second option in the radio button is the "Free Form". This option will generate a map in the European Voronoi model. Marking this option will advance the user to ["Generate Free Form City" screen](#Generate-Free-Form-City-screen). When the user has marked his wished map kind, all that left is to click the "Generate Map" button under the radio button. Than he will move to one of the screens previously described in this section.
+4.       "Back": the back button takes the user back to the ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen).
 
 <a name="Learning-screen"/>
 
@@ -213,4 +202,6 @@ this screen allows the user to apply machine learning methods on a map from the 
 2.	Insert Duration: the amount of the time units the user learning mode will exploit.
 3.	Choose Vehicle File To Load: the user will insert the path to the vehicle file in the bar, and then click on the "Load" button to load it.
 4.	Start Learning: after the user is done configuring all the parameters he will click the "Start Learning" button to activate the learning mode simulation.
+5.       "Back": the back button takes the user back to the ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen).
+
 

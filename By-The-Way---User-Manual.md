@@ -203,8 +203,8 @@ this screen allows the user to apply machine learning methods on a map from the 
 •	Days
 •	Weeks
 •	Months
-2.	Insert Duration: the amount of the time units the user learning mode will exploit.
-3.	Choose Vehicle File To Load: the user will insert the path to the vehicle file in the bar, and then click on the "Load" button to load it.
+2.	Insert Duration: the amount of the time units the user learning mode will exploit.there is an info icon next to it specifying the legal values.
+3.	Choose Numbers of Vehicles To Simulate: the user will insert the Number of vehicles he wants the learning algorithm to run with on the current simulation.
 4.	Start Learning: after the user is done configuring all the parameters he will click the "Start Learning" button to activate the learning mode simulation.
 5.	"Back": the back button takes the user back to the ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen).
 

@@ -216,7 +216,7 @@ this screen allows the user to apply machine learning methods on a map from the 
 5.	"Back": the back button takes the user back to the ["Choose Running Configuration" screen](#Choose-Running-Configuration-screen).
 
 
-<a name="GeoJsom-Map-Format"/>
+<a name="GeoJson-Map-Format"/>
 
 ### The GeoJsom Map Format:
 The map is written in a GeoJson format, which has been costumed to the needs of the system. This format was chosen due its ease of use and the adjustments were made in order to properly maintain the components and characteristics of the map.
@@ -232,7 +232,7 @@ Assumption: The name of a traffic light is int the format :  form ... to ... Whe
 Restrictions: In the state of construction of a map using generation, street length can be at most 2000m.
 
 
-<a name="The-GeoJsom-Vehicles-File-Format"/>
+<a name="The-Json-Vehicles-File-Format"/>
 
 ### The GeoJsom Vehicles File Format:
 Vehicles File decribes helps us define part of the configuration of a simulation, by defining vehicles to be added in the simulation, in the scope of one day (24 hours, from 00:00:00 until 23:59:59), including source, destination, and time the vehicle starts to drive, with the following parameters:

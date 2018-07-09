@@ -7,4 +7,4 @@ Adam: finished work on final mockGUI, added tests, and almost finished generatin
 
 Guy: finished writing smart statistics learning. This week: Start Evaluation and Smart Statistics testing + INTEGRATION.
 
-Anat: worked on learning mode logic and gui.
+Anat: worked on learning mode logic and gui and integration with statistics part.
